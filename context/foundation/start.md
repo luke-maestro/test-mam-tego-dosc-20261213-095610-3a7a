@@ -4,6 +4,78 @@
 
 ## Opis właściciela
 
+Słowa człowieka dosłownie:
+„Chcę zbudować stronę zapisów na moje warsztaty ceramiki. Niech się nazywa Warsztaty Glina.”
+„Odpowiadam na wszystko naraz. Prowadzę warsztaty ceramiki w sobotę rano, jest osiem miejsc. Dziś zapisy zbieram w wiadomościach na Instagramie i przepisuję je do zeszytu, a dwa razy zapisałam dziewiątą osobę, bo zgubiłam wiadomość. Chcę strony, na której osoba wpisuje imię i e-mail i widzi, ile miejsc zostało. Ja otwieram tę samą stronę na swoim telefonie i widzę listę zapisanych. Zapisy mają zostać zapisane w bazie, żeby nie zginęły, gdy zmienię telefon. Próbowałam formularza Google, ale nie pokazuje osobom, ile miejsc zostało. Bez kont i bez logowania dla osób, które się zapisują. Ma być jasno i spokojnie, kolory gliny.”
+„Lista zapisanych ma być tylko dla mnie. Osoba, która się zapisuje, ma widzieć wyłącznie liczbę wolnych miejsc, nigdy cudze imiona ani e-maile. Ja nie chcę zakładać konta, ale lista musi być jakoś zabezpieczona, na przykład prostym hasłem lub tajnym linkiem, który otworzę na telefonie. Zrób to w najprostszy sposób, który działa. Czego nie może się wydarzyć: dziewiąta osoba nie może się zapisać, nawet jeśli dwie osoby kliknął w tej samej chwili, ta sama osoba (ten sam e-mail) nie może zapisać się dwa razy, zapis nie może zginąć po zmianie mojego telefonu. Poza pierwszą wersją zostają: płatności, odwoływanie zapisów przez uczestników, kilka terminów, wysyłanie e-maili z potwierdzeniem i konta. Jeden termin, osiem miejsc, to wystarczy. Jeśli ktoś będzie musiał się wypisać, usunę go sama.”
+„Liczba wolnych miejsc musi odświeżać się sama, bez mojego udziału. Nie chcę ręcznie wpisywać w opisie formularza, ile zostało, bo już raz zgubiłam wiadomość i dziewiąta osoba się zapisała. Do tego formularz z dodatkiem czy skryptem to dla mnie dodatkowa rzecz do pilnowania, a ja chcę prostą stronę: ktoś się zapisuje, licznik sam spada do zera, a po ośmiu osobach zapis przestaje działać. Dodatkowo potrzebuję, żeby moja lista zapisanych była widoczna tylko dla mnie, a tego formularz nie załatwi tak, jak chcę.”
+„Strona ma zostać po warsztatach, bo będę jej używać znowu. Warsztaty prowadzę mniej więcej raz w miesiącu, więc około 10–12 razy w roku, zawsze w sobotę rano i zawsze z ośmioma miejscami. Na pierwszą wersję wystarczy jeden termin naraz: po warsztatach zmienię datę i wyczyszczę listę, żeby zapisy ruszyły od nowa. Nie chcę osobnej strony na każdy termin ani kalendarza z wieloma terminami, to ma zostać proste.”
+„Tak, dobrze to rozumiesz. Jeden termin naraz, osiem miejsc, licznik spada sam, brak dziewiątej osoby i podwójnego e-maila, lista tylko dla mnie, zapisy w bazie.”
+
+Opis Maestro:
+
+Nazwa: „Warsztaty Glina”
+Przykład: Osoba wpisuje imię i e-mail, widzi, ile miejsc zostało, i się zapisuje; właścicielka na swoim telefonie otwiera tę samą stronę i widzi listę zapisanych.
+Kto i na czym: Uczestnicy sobotnich warsztatów ceramiki, którzy zapisują się bez kont i logowania; właścicielka warsztatów, która otwiera listę zapisanych na swoim telefonie.
+Co dziś boli: „Dziś zapisy zbieram w wiadomościach na Instagramie i przepisuję je do zeszytu, a dwa razy zapisałam dziewiątą osobę, bo zgubiłam wiadomość.”
+Czego próbowałeś: „Próbowałam formularza Google, ale nie pokazuje osobom, ile miejsc zostało.”
+Czego nie wolno: Dziewiąta osoba nie może się zapisać, nawet gdy dwie osoby klikną w tej samej chwili; ten sam e-mail nie może zapisać się dwa razy; zapis nie może zginąć po zmianie telefonu właścicielki; osoba zapisująca się widzi tylko liczbę wolnych miejsc, nigdy cudze imiona ani e-maile; lista zapisanych jest tylko dla właścicielki. Poza pierwszą wersją: płatności, odwoływanie zapisów przez uczestników, kilka terminów, e-maile z potwierdzeniem, konta.
+
+Pytanie podważające 1: formularz Google z dodatkiem albo skryptem i liczbą wolnych miejsc wpisywaną ręcznie w opisie formularza (nie sprawdziłem w dokumentacji Google, czy formularz sam zamyka się po ośmiu odpowiedziach). Dlaczego to nie wystarcza?
+Odpowiedź człowieka: „Liczba wolnych miejsc musi odświeżać się sama, bez mojego udziału. Nie chcę ręcznie wpisywać w opisie formularza, ile zostało, bo już raz zgubiłam wiadomość i dziewiąta osoba się zapisała. Do tego formularz z dodatkiem czy skryptem to dla mnie dodatkowa rzecz do pilnowania, a ja chcę prostą stronę: ktoś się zapisuje, licznik sam spada do zera, a po ośmiu osobach zapis przestaje działać. Dodatkowo potrzebuję, żeby moja lista zapisanych była widoczna tylko dla mnie, a tego formularz nie załatwi tak, jak chcę.”
+
+Pytanie podważające 2: co się stanie ze stroną po tych warsztatach: zamknięta, czy użyta znowu na kolejny termin, i ile razy w roku?
+Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używać znowu. Warsztaty prowadzę mniej więcej raz w miesiącu, więc około 10–12 razy w roku, zawsze w sobotę rano i zawsze z ośmioma miejscami. Na pierwszą wersję wystarczy jeden termin naraz: po warsztatach zmienię datę i wyczyszczę listę, żeby zapisy ruszyły od nowa. Nie chcę osobnej strony na każdy termin ani kalendarza z wieloma terminami, to ma zostać proste.”
+
+**Problem.** „Dziś zapisy zbieram w wiadomościach na Instagramie i przepisuję je do zeszytu, a dwa razy zapisałam dziewiątą osobę, bo zgubiłam wiadomość.” Formularz Google nie pokazuje osobom, ile miejsc zostało.
+
+| Problem | Przyczyna | Dowód | Czym załatwiona |
+|---|---|---|---|
+| Dziewiąta osoba zapisana dwa razy | Zapisy żyją w wiadomościach i w zeszycie, więc nic nie pilnuje limitu ośmiu miejsc, a przepisanie ręczne gubi wiadomości | „dwa razy zapisałam dziewiątą osobę, bo zgubiłam wiadomość” | krok 1 · nie zbuduję, bo limit ośmiu miejsc sprawdza sam zapis, a nie ręczna lista |
+| Osoby nie wiedzą, ile miejsc zostało | Formularz Google nie pokazuje liczby wolnych miejsc, a ręczny wpis w opisie wymaga pamięci właścicielki | „Próbowałam formularza Google, ale nie pokazuje osobom, ile miejsc zostało.” | krok 2 · nie zbuduję, bo licznik wylicza się z zapisów, a nie z ręcznego wpisu |
+| Zapis mógłby zginąć po zmianie telefonu | Zapisy trzymane na urządzeniu właścicielki (zeszyt, notatki, wiadomości) giną razem z nim | „zapis nie może zginąć po zmianie mojego telefonu” | krok 1 · nie zbuduję, bo zapisy leżą w bazie, a nie na telefonie |
+| Lista zapisanych mogłaby być widoczna dla innych | Strona, którą otwierają wszyscy, nie odróżnia właścicielki od uczestnika | „Lista zapisanych ma być tylko dla mnie” | krok 3 · nie zbuduję, bo lista jest za prostym sekretnym dostępem (hasło albo tajny link) |
+| Jak właścicielka ma wejść do listy bez konta | niewiadoma: czy lepsze jest hasło, czy tajny link na jej telefonie, i jak wchodzi na nowym telefonie | niewiadoma: czy lepsze jest hasło, czy tajny link na jej telefonie, i jak wchodzi na nowym telefonie | krok 6 · nie zbuduję, bo to rozstrzyga Factory w pytaniu akceptacji |
+| Jak właścicielka zmienia datę, czyści listę i usuwa osobę bez konta i terminala | niewiadoma: gdzie to robi i czy coś chroni przed przypadkowym wyczyszczeniem (robi to 10–12 razy w roku) | niewiadoma: gdzie właścicielka zmienia datę, czyści listę i usuwa osobę i jak chroni się to przed pomyłką | krok 8 · nie zbuduję, bo to rozstrzyga Factory w pytaniu akceptacji |
+| Zapis spoza strony i nieprawdziwy e-mail | Zapisy z Instagrama strona nie liczy, a bez potwierdzenia e-mailem (poza zakresem) ktoś może wpisać cudzy albo fałszywy adres | „wysyłanie e-maili z potwierdzeniem” poza pierwszą wersją | krok 5 · nie zbuduję, bo limit liczy tylko zapisy przez stronę |
+
+**Przykład.**
+1. Uczestniczka otwiera stronę „Warsztaty Glina” i widzi nazwę, datę warsztatów i liczbę wolnych miejsc (na początku 8).
+   - Sprawdzenie: strona bez zapisów pokazuje 8 wolnych miejsc, bez żadnego imienia ani e-maila.
+2. Wpisuje imię i e-mail i zapisuje się.
+   - Sprawdzenie: po zapisie widzi, że jest zapisana, a licznik pokazuje 7.
+3. Ta sama osoba próbuje zapisać się drugi raz tym samym e-mailem, także zapisanym inaczej (wielkie litery, spacja na końcu), oraz dwa razy kliknięciem naraz.
+   - Sprawdzenie: zapis zostaje odrzucony ze zrozumiałym komunikatem, licznik dalej pokazuje 7, na liście jest jeden wpis.
+4. Zapisuje się jeszcze sześć osób (łącznie siedem), więc zostaje jedno miejsce. Dwie kolejne osoby klikają „zapisz” w tej samej chwili.
+   - Sprawdzenie: zapisze się tylko jedna z nich, licznik pokazuje 0, a lista ma dokładnie osiem wpisów; druga dostaje komunikat, że miejsc nie ma.
+5. Osoba, która wcześniej otworzyła stronę i nadal widzi „1 miejsce”, klika „zapisz” po tym, jak zostało 0.
+   - Sprawdzenie: zapis zostaje odrzucony z komunikatem, że miejsc nie ma, a jej strona pokazuje 0 wolnych miejsc.
+6. Dziewiąta osoba wchodzi na stronę.
+   - Sprawdzenie: widzi, że miejsc nie ma, nie może się zapisać i nie widzi cudzych imion ani e-maili.
+7. Właścicielka otwiera listę na swoim telefonie przez prosty sekretny dostęp (hasło albo tajny link).
+   - Sprawdzenie: widzi imiona i e-maile ośmiu zapisanych; bez tego dostępu lista się nie otwiera.
+8. Właścicielka zmienia telefon i otwiera listę na nowym, tym samym sekretnym dostępem.
+   - Sprawdzenie: wszystkie osiem zapisów jest na liście.
+9. Po warsztatach właścicielka zmienia datę i czyści listę.
+   - Sprawdzenie: strona pokazuje nową datę i 8 wolnych miejsc, lista jest pusta, a zapisy ruszają od nowa.
+10. Właścicielka usuwa z listy osobę, która się wypisała.
+   - Sprawdzenie: licznik rośnie o jeden, a zwolnione miejsce może zająć nowa osoba.
+
+**Po co w strategii.** Rozwiązuje problem właścicielki: zapisy nie giną, limit ośmiu miejsc nie zostanie przekroczony przez zapisy na stronie (zapisy spoza strony, np. z Instagrama, strona nie liczy, więc problem maleje, a nie znika, gdy ktoś dalej zapisuje się wiadomością), a osoby widzą, ile miejsc zostało. Nie może zepsuć: prywatności listy (uczestnik nigdy nie widzi cudzych imion ani e-maili) i prostoty (bez kont i logowania dla uczestników, jeden termin naraz).
+
+**Czego nie zbuduję.**
+- Płatności, odwoływanie zapisów przez uczestników, kilka terminów, e-maile z potwierdzeniem i konta: „Poza pierwszą wersją zostają: płatności, odwoływanie zapisów przez uczestników, kilka terminów, wysyłanie e-maili z potwierdzeniem i konta.” — pierwsza wersja ma być prosta.
+- Osobna strona na każdy termin i kalendarz z wieloma terminami: „Nie chcę osobnej strony na każdy termin ani kalendarza z wieloma terminami, to ma zostać proste.” — jeden termin naraz.
+- Wypisywanie się przez uczestników: „Jeśli ktoś będzie musiał się wypisać, usunę go sama.” — usuwa właścicielka z listy.
+
+**Czego nie wiem.**
+- Czy dostęp właścicielki to hasło, czy tajny link, i jak wchodzi na nowym telefonie — rozstrzyga Factory według zasady „najprostszy sposób, który działa” i pokazuje w różnicach.
+- Gdzie właścicielka zmienia datę, czyści listę i usuwa osobę bez konta i terminala oraz czy coś chroni przed przypadkowym wyczyszczeniem — rozstrzyga Factory i pokazuje w różnicach.
+
+**Granice.** Opis nie wskazuje technologii, hostingu ani kosztów: dopisuje je Factory i pokazuje w pytaniu akceptacji; strona zbiera imiona i e-maile uczestników, więc te dane zostają w bazie strony i nie wychodzą do innych usług bez zgody.
+
+**Kogo dotyczy.** Uczestnicy sobotnich warsztatów ceramiki (zapisują się na stronie na telefonie albo komputerze) i właścicielka, która otwiera listę zapisanych na swoim telefonie. Problem u użytkownika: tak — właścicielka dwa razy zapisała dziewiątą osobę, bo zgubiła wiadomość („dwa razy zapisałam dziewiątą osobę, bo zgubiłam wiadomość”). Gdzie zmiana nie działa: plik — nie działa, bo zapisy mają być w bazie, a nie w pliku na telefonie; baza lokalna — nie działa, bo zapis nie może zginąć po zmianie telefonu właścicielki; baza w usłudze zewnętrznej — nie działa, bo imiona i e-maile wyszłyby poza stronę, a to wymaga osobnej zgody właścicielki, którą Factory pokaże w pytaniu akceptacji; komputer właściciela — nie działa, bo właścicielka korzysta z telefonu; serwer — działa; hosting — działa; sklep — nie działa, bo to strona, a nie aplikacja ze sklepu; strona — działa; terminal — nie działa, bo właścicielka nie używa terminala; rozszerzenie przeglądarki — nie działa, bo to zwykła strona; nowa — działa; przejęta — nie działa, bo to nowa aplikacja; laboratorium — nie działa, bo to aplikacja właścicielki, a nie zmiana laboratorium.
+
 ## Pytania do człowieka
 
 ## Decyzje bez podstawy
