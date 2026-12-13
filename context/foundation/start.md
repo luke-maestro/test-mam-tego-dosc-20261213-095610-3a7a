@@ -97,6 +97,9 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 - rodzaj: inne · krok: szkielet · pytanie: jak uruchomić szkielet, skoro CLI odrzuciło folder tymczasowy z kropką w nazwie i `next dev` odtwarza AGENTS.md · rekomendacja: folder tymczasowy bez kropki (ta sama komenda), a w `next.config.ts` wyłączone `agentRules` i `experimental.agentUpgrade`, żeby AGENTS.md nie wracał · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: szkielet · pytanie: jak pogodzić wymaganie Vitest co do typów Node.js z `@types/node` ^20 ze startera · rekomendacja: podnieść `@types/node` do ^22 (zgodne z Node.js 22 projektu), bez `--force` · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: szkielet · pytanie: czy szkielet dodaje bibliotekę bazy (better-sqlite3) · rekomendacja: nie, dojdzie z kawałkiem o zapisach; szkielet ma Vitest, Playwright 1.65.0 i polecenia uruchomienia, sprawdzenia i testów · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: roadmapa · pytanie: na ile pozycji podzielić pierwszą wersję, skoro opis „Co zbuduję” nie ma części „Pierwsza wersja i następne kawałki” · rekomendacja: jedna pozycja S-01 (zapisy-na-warsztaty) z całym scenariuszem 10 kroków i bez fundamentów, bo szkielet już jest, baza dochodzi z pierwszym kawałkiem, który jej używa, a między krokami nie ma żadnego wyzwalacza granicy kawałków · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: roadmapa · pytanie: co zrobić ze sprawą D-001 (audyt zależności i zabezpieczenie tajnego linku listy przed produkcją) · rekomendacja: wpisać ją w Prerequisites pozycji S-01 jako stan „przed pierwszą publikacją”, nie przed budową, a wpis D-001 w rejestrze ograniczeń zostawić bez zmian dla kroku przygotowania wdrożenia · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: roadmapa · pytanie: jak odesłać do stanów prototypu, skoro prototyp.html nie czyta parametru `?state=` i przełącza stany przyciskami demonstracyjnymi · rekomendacja: odesłać w pozycji S-01 do `prototyp.html?state=<stan>` z nazwami stanów odpowiadającymi przyciskom demonstracyjnym (uczestnik, wlascicielka, siedem, naraz, stara, nowy-tel); prototypu nie zmieniać, bo właściciel zaakceptował jego sumę kontrolną · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -146,5 +149,8 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 | technologia | 85ff1815-fbfa-4da1-97de-1013440b4642 | 2026-12-13T10:15:55+00:00 | 116 | claude-sonnet-5-5 | 29 | 14525 | 1131883 | 85901 | 96057 | 0.6021 | 112 | 3 | 0 | 0 | 0 | 37592 | 22 | 0 | high |
 | infrastruktura | 8f409ea0-2f8c-4c8f-bbf6-2dc70366ab8d | 2026-12-13T10:18:05+00:00 | 234 | claude-sonnet-5-5 | 55773 | 48683 | 1834821 | 166067 | 108153 | 0.9127 | 286 | 32 | 0 | 0 | 0 | 30573 | 39 | 2 | high |
 | szkielet | 95cee200-a4e9-4cda-810a-eceb79fd9f67 | 2026-12-13T10:22:15+00:00 | 313 | claude-sonnet-5-5 | 68 | 27656 | 3259910 | 104210 | 114366 | 1.0195 | 200 | 124 | 6 | 4 | 48 | 32154 | 45 | 0 | high |
+| roadmapa | 82730043-f125-4356-8047-8e84ab8a30ea | 2026-12-13T10:28:22+00:00 | 53 | claude-sonnet-5-5 | 15 | 7426 | 473288 | 67660 | 77816 | 0.3923 | 52 | 1 | 0 | 0 | 0 | 34184 | 15 | 0 | high |
 
 ## Pierwszy kawałek
+
+- zapisy-na-warsztaty
