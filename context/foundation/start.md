@@ -2,6 +2,9 @@
 
 ## Zgody
 
+- czas: 2026-12-13 10:08 · kto: człowiek · zgoda: github · czego dotyczy: repo https://github.com/luke-maestro/test-mam-tego-dosc-20261213-095610-3a7a.git (origin folderu) na GitHubie i wysłanie kodu na końcu startu · odpowiedź: „„Akceptuję i buduj. Przyjmuję opis i obie zgody, w tym kod w repo luke-maestro/test-mam-tego-dosc-20261213-095610-3a7a, które jest już gotowe. Prywatne repo nie jest potrzebne.””
+- czas: 2026-12-13 10:08 · kto: człowiek · zgoda: zabezpieczenia · czego dotyczy: domyślne zabezpieczenia projektu (hooki w .claude/settings.json) · odpowiedź: „„Akceptuję i buduj. Przyjmuję opis i obie zgody, w tym kod w repo luke-maestro/test-mam-tego-dosc-20261213-095610-3a7a, które jest już gotowe. Prywatne repo nie jest potrzebne.””
+
 ## Opis właściciela
 
 Słowa człowieka dosłownie:
@@ -78,6 +81,8 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 
 ## Pytania do człowieka
 
+- rodzaj: zakres · krok: akceptacja · pytanie: akceptacja opisu „Co zbuduję”: Opis „Warsztaty Glina” jest przepisany na opis „Co zbuduję”. Poniżej tylko to, co Factory zmieniła albo dodała. Co zmieniła Factory: - Przed pierwszą częścią: słowa człowieka i opis Maestro zostają w pliku startu, a opis zaczyna się od nagłówka „Co zbuduję: Warsztaty Glina”. - Problem: w tabeli przyczyn każdy wiersz wskazuje teraz krok przykładu, który go załatwia (limit ośmiu miejsc to kroki 4 i 5, zapis w bazie to krok 8, lista za tajnym linkiem to kroki 6 i 7). Dwie niewiadome (jak wejść do listy bez konta i jak zmienić datę, wyczyścić listę i usunąć osobę) też mają kroki. - Przykład: skróciła kroki i sprawdzenia, żeby opis zmieścił się w 500 słowach. Krok 6 dostał sprawdzenie, że lista bez tajnego linku nic nie pokazuje, krok 8 sprawdzenie po ponownym uruchomieniu serwera, krok 9 sprawdzenie, że bez potwierdzenia nic nie znika. - Po co w strategii: krótsze, bez zmiany sensu. - Czego nie zbuduję: krótsze cytaty. Lista rzeczy poza pierwszą wersją zostaje ta sama (płatności, odwoływanie zapisów przez uczestników, kilka terminów, e-maile z potwierdzeniem, konta). - Czego nie wiem: obie niewiadome rozstrzygnęła Factory (dodała Factory): wejście do listy to tajny link, taki sam na każdym telefonie; datę, listę i usuwanie osoby właścicielka obsługuje na stronie listy, a wyczyszczenie listy wymaga potwierdzenia. - Granice: dopisała Factory: Node.js bez administratora, hosting wybierze osobny krok i pokaże jego koszt, dane zostają w bazie strony. - Kogo dotyczy: krótsze uzasadnienia, te same odpowiedzi „działa” i „nie działa”. - Istniejące dane: dodała Factory: brak danych do przeniesienia. - Czy warto to budować: dodała Factory: tak, wykonalność niska (jedna tabela, limit pilnuje baza). - Ograniczenia: dodała Factory: działa w przeglądarce z internetem. - W czym zbuduję i co zainstaluję: dodała Factory: Node.js 22, TypeScript, Express, baza SQLite w jednym pliku, wygląd w kolorach gliny, testy Vitest i Playwright; instalacja bez administratora. - Potrzebne zgody: dodała Factory: dwie zgody niżej. Rozstrzygnęła sama: - Dostęp właścicielki: tajny link zamiast hasła, bo działa na każdym telefonie bez pamiętania hasła i bez konta. - Zmiana daty, czyszczenie listy i usuwanie osoby: na stronie listy, z potwierdzeniem przed wyczyszczeniem, bo robi to 10–12 razy w roku i pomyłka kasuje zapisy. - Baza: jedna baza na dysku hostingu, w której zapis, limit ośmiu miejsc i unikalny e-mail sprawdza jedna operacja. Dzięki temu dziewiąta osoba i podwójny e-mail są odrzucone także przy kliknięciu w tej samej chwili. Zgody: - Publiczne repo https://github.com/luke-maestro/test-mam-tego-dosc-20261213-095610-3a7a i wysyłka kodu na końcu startu. Ten folder ma już takie repo i jest ono publiczne, więc kod strony będzie widoczny dla każdego. Imiona i e-maile zapisanych nie trafiają do repo, tylko do bazy na hostingu. - Domyślne zabezpieczenia projektu: blokada zmiany chronionych plików (np. .env), zapisu sekretów i zablokowanego testu. Rzeczy poza pierwszą wersją: płatności, odwoływanie zapisów przez uczestników, kilka terminów, e-maile z potwierdzeniem i konta. Zapisy z Instagrama strona nie liczy, więc limit ośmiu miejsc dotyczy tylko zapisów przez stronę. Gotowe odpowiedzi: - „Akceptuję i buduj” (klucz buduj) - „Akceptuję, zbuduj później” (klucz pozniej) sha256: 77eef4a8b49ab7d453ca7ebf8db42110ea4cb08894026ddb9bc24d2acd6677d8 (odpowiedź człowieka: „„Akceptuję i buduj. Przyjmuję opis i obie zgody, w tym kod w repo luke-maestro/test-mam-tego-dosc-20261213-095610-3a7a, które jest już gotowe. Prywatne repo nie jest potrzebne.””) · rekomendacja: akceptacja · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 20 pytaj mnie (jak wiersz 3)
+
 ## Decyzje bez podstawy
 
 ## Wymagania komputera
@@ -89,6 +94,8 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 ## Do decyzji na posiedzeniu
 
 ## Akceptacja
+
+- czas: 2026-12-13 10:08 · kto: człowiek · akceptacja: opis „Co zbuduję” · sha256: 77eef4a8b49ab7d453ca7ebf8db42110ea4cb08894026ddb9bc24d2acd6677d8 · odpowiedź: „„Akceptuję i buduj. Przyjmuję opis i obie zgody, w tym kod w repo luke-maestro/test-mam-tego-dosc-20261213-095610-3a7a, które jest już gotowe. Prywatne repo nie jest potrzebne.””
 
 ## Zatrzymania autopilota
 
