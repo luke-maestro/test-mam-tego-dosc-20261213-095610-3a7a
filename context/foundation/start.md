@@ -88,6 +88,12 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 - rodzaj: eskalacja · krok: prd · pytanie: krok prd sam zrobił wpis 6bef94f z plikiem prd.md i dwiema liniami w start.md; wyjąć ten wpis z historii, zostawić pliki i wznowić budowę? Gotowa odpowiedź: tak, wyjmij wpis, zostaw pliki i wznów budowę. (odpowiedź człowieka: „Tak, wyjmij wpis, zostaw pliki i wznów budowę. Treść PRD i obie linie w start.md są dla mnie w porządku, nie trzeba ich zmieniać.”) · rekomendacja: wyjąć wpis, zostawić pliki · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 4 pytaj mnie (wpis, który zatrzymał krok)
 - rodzaj: inne · krok: technologia · pytanie: w czym zbudować stronę zapisów: opis nazywa Node.js 22, TypeScript, Express i SQLite jako kryterium, a PRD wymaga dwóch ekranów, serwera z bazą w pliku i limitu pilnowanego w jednej transakcji · rekomendacja: Next.js z TypeScriptem na Node.js 22, SQLite w pliku (better-sqlite3), Tailwind CSS z kolorami prototypu, testy Vitest i Playwright 1.65.0; Express odpada, bo nie ma typów ani układu plików z konwencji, a prototyp (strona HTML bez serwera) nie ma gdzie trzymać zapisów · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: technologia · pytanie: gdzie ma działać aplikacja w propozycji kroku technologia, skoro plik bazy musi przetrwać restart · rekomendacja: hosting z trwałym dyskiem (propozycja fly); ostateczny wybór hostingu należy do kroku infrastruktura · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: infrastruktura · pytanie: kto otwiera aplikację i jej podglądy (internet czy tylko właścicielka) · rekomendacja: uczestnicy otwierają stronę zapisów z publicznego adresu w internecie, właścicielka listę tajnym linkiem, podgląd gałęzi otwiera robot Factory i właścicielka; serwer Factory z prywatną siecią odpada, bo uczestnicy nie są w tej sieci · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: infrastruktura · pytanie: gdzie ma działać aplikacja (hosting) · rekomendacja: Fly.io: jedna maszyna z trwałym dyskiem na plik bazy, podgląd każdej gałęzi jako osobna aplikacja z własną bazą, wdrożenie i wycofanie z wiersza poleceń; Vercel odpada (brak trwałego dysku), Render odpada (podglądy tylko w płatnym planie Pro) · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: infrastruktura · pytanie: czy szkielet uruchamia się lokalnie bez kont, czy któreś konto jest potrzebne przed szkieletem · rekomendacja: tak, lokalnie bez żadnych kont (plik bazy na dysku komputera); konto hostingu jest potrzebne dopiero do wdrożenia · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: infrastruktura · pytanie: jak chronić podgląd gałęzi i produkcję, skoro hosting nie ma wbudowanego hasła do aplikacji · rekomendacja: lista właścicielki za losowym tajnym linkiem z sekretu hostingu, podgląd publiczny, ale tylko z danymi testowymi, innym linkiem i bez indeksowania; prawdziwe zapisy nigdy nie trafiają do podglądu · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: infrastruktura · pytanie: co zrobić, gdy hosting nie ma wersji produkcyjnej zbudowanej bez włączenia pod własnym adresem · rekomendacja: sprawdzać wersję na podglądzie gałęzi przed scaleniem, a po scaleniu wdrożyć z punktem zdrowia i wycofaniem; pola wersji bez włączenia w `## Wdrożenie` zostają puste · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: infrastruktura · pytanie: jak zapisać sprawę bezpieczeństwa, której nie da się sprawdzić przed powstaniem kodu (audyt zależności, tajny link) · rekomendacja: wpis D-001 w rejestrze ograniczeń z terminem „przed produkcją”, kategoria A · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -114,7 +120,10 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 
 ## Do decyzji na posiedzeniu
 
-- brak
+- hosting: strona działa w internecie na usłudze Fly.io, konto zakłada się dopiero przy wdrożeniu (informacja na listę końcową, bez posiedzenia)
+  - Opis: Strona zapisów dostanie publiczny adres w internecie, więc uczestnicy otworzą ją na telefonie bez konta, a Ty listę zapisanych tajnym linkiem. Baza zapisów leży na dysku usługi hostingu, który codziennie robi kopię, więc zapisy nie giną po zmianie Twojego telefonu. Budowa i sprawdzenie strony na komputerze Factory nie wymagają żadnego konta; konto w usłudze hostingu (i karta płatnicza, bo opisy planu darmowego się różnią) jest potrzebne dopiero do publikacji. Plan darmowy obejmuje 5 USD zużycia miesięcznie, a przy tej skali (jedna maszyna, kilkanaście osób na termin) rachunek powinien się w nim zmieścić; cen nie sprawdziłem w źródle, więc po przekroczeniu może pojawić się kilka dolarów miesięcznie. Lista kont przed szkieletem: brak.
+  - Rekomendacja: Fly.io, jedna maszyna z dyskiem na bazę i podglądem każdej zmiany na osobnym adresie z danymi testowymi.
+  - Pytanie: czy zgadzasz się na hosting Fly.io, z kontem i kartą założonymi przy publikacji? Gotowa odpowiedź: „Tak, Fly.io i konto z kartą przy publikacji.”
 
 ## Akceptacja
 
@@ -130,5 +139,6 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | prd | 3709b139-1f7b-404a-9287-68300c434208 | 2026-12-13T10:12:16+00:00 | 80 | claude-sonnet-5-5 | 15 | 12241 | 374143 | 66349 | 66351 | 0.4253 | 79 | 0 | 0 | 0 | 0 | 29302 | 15 | 0 | high |
 | technologia | 85ff1815-fbfa-4da1-97de-1013440b4642 | 2026-12-13T10:15:55+00:00 | 116 | claude-sonnet-5-5 | 29 | 14525 | 1131883 | 85901 | 96057 | 0.6021 | 112 | 3 | 0 | 0 | 0 | 37592 | 22 | 0 | high |
+| infrastruktura | 8f409ea0-2f8c-4c8f-bbf6-2dc70366ab8d | 2026-12-13T10:18:05+00:00 | 234 | claude-sonnet-5-5 | 55773 | 48683 | 1834821 | 166067 | 108153 | 0.9127 | 286 | 32 | 0 | 0 | 0 | 30573 | 39 | 2 | high |
 
 ## Pierwszy kawałek
