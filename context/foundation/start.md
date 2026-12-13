@@ -86,16 +86,35 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 - rodzaj: inne · krok: prd · pytanie: jaka skala (target_scale) i typ produktu w PRD, skoro opis ich nie nazywa wprost · rekomendacja: web-app, users: small (jedna właścicielka i kilkanaście osób na termin, osiem zapisów na termin) · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: kryterium · krok: prd · pytanie: czy któryś krok scenariusza wymaga sprawdzenia na żywo z usługą zewnętrzną albo wyjątku, skoro opis nie zawiera e-maili, płatności ani innych usług · rekomendacja: nie; wszystkie 10 kroków sprawdza test w Chromium w 1280×800 i 390×844, a „zmiana telefonu” to nowa czysta sesja przeglądarki z tym samym linkiem · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: eskalacja · krok: prd · pytanie: krok prd sam zrobił wpis 6bef94f z plikiem prd.md i dwiema liniami w start.md; wyjąć ten wpis z historii, zostawić pliki i wznowić budowę? Gotowa odpowiedź: tak, wyjmij wpis, zostaw pliki i wznów budowę. (odpowiedź człowieka: „Tak, wyjmij wpis, zostaw pliki i wznów budowę. Treść PRD i obie linie w start.md są dla mnie w porządku, nie trzeba ich zmieniać.”) · rekomendacja: wyjąć wpis, zostawić pliki · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 4 pytaj mnie (wpis, który zatrzymał krok)
+- rodzaj: inne · krok: technologia · pytanie: w czym zbudować stronę zapisów: opis nazywa Node.js 22, TypeScript, Express i SQLite jako kryterium, a PRD wymaga dwóch ekranów, serwera z bazą w pliku i limitu pilnowanego w jednej transakcji · rekomendacja: Next.js z TypeScriptem na Node.js 22, SQLite w pliku (better-sqlite3), Tailwind CSS z kolorami prototypu, testy Vitest i Playwright 1.65.0; Express odpada, bo nie ma typów ani układu plików z konwencji, a prototyp (strona HTML bez serwera) nie ma gdzie trzymać zapisów · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: technologia · pytanie: gdzie ma działać aplikacja w propozycji kroku technologia, skoro plik bazy musi przetrwać restart · rekomendacja: hosting z trwałym dyskiem (propozycja fly); ostateczny wybór hostingu należy do kroku infrastruktura · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
 ## Wymagania komputera
 
+- git: potrzebny zabezpieczeniom projektu i commitom · sprawdzone: `git --version` (2.43.0) · wynik: spełnione
+- python3: uruchamia zabezpieczenia projektu · sprawdzone: `python3 --version` (3.12.3) · wynik: spełnione
+- gitleaks: skanuje sekrety w zabezpieczeniach projektu · sprawdzone: `gitleaks version` (8.30.1) · wynik: spełnione
+- Node.js 22.24.0 (program języka projektu, wpis `node = "22.24.0"` w `mise.toml`, bez roota) · sprawdzone: `mise registry node` (core:node), `mise latest node@22` (22.24.0), `mise ls --installed node` (22.24.0) · wynik: spełnione
+- npm (przychodzi z Node.js 22, w `mise.toml` nie zapisywany osobno) · sprawdzone: `mise exec -- npm --version` (10.9.9) · wynik: spełnione
+- Playwright 1.65.0 z Chromium w kontenerze projektu (factory-projekt:v1.65.0-1) · sprawdzone: przeglądarki w `$PLAYWRIGHT_BROWSERS_PATH` (`ls /ms-playwright`: chromium-1254, chromium_headless_shell-1254); pakiet npm tej samej wersji dochodzi w kroku szkielet · wynik: spełnione
+- port 3000 (lokalne uruchomienie aplikacji) · sprawdzone: odczyt gniazd nasłuchujących z `/proc/net/tcp` i `/proc/net/tcp6` (żaden port nie nasłuchuje) · wynik: spełnione
+- usługi działające w tle: żadne (baza to plik SQLite, bez konta i bez serwera bazy) · sprawdzone: wynika z `context/foundation/tech-stack.md` · wynik: spełnione
+- pamięć: co najmniej 2 GB wolnej na budowę i przeglądarkę testów · sprawdzone: `free -m` (7935 MB razem, 4411 MB dostępne) · wynik: spełnione
+- dysk: co najmniej 1 GB wolnego na zależności projektu · sprawdzone: `df -h .` (1,9 GB wolne) · wynik: spełnione
+
 ## Sprawdzalność scenariusza
+
+## Ścieżki na żywo
+
+- brak
 
 ## Sprawdzenia przed posiedzeniem
 
 ## Do decyzji na posiedzeniu
+
+- brak
 
 ## Akceptacja
 
@@ -110,5 +129,6 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 | Krok | Sesja | Początek | Czas (s) | Model | Wejście | Wyjście | Odczyt cache | Zapis cache | Największy kontekst | Koszt USD | Czas modelu (s) | Czas narzędzi (s) | Testy | Pełne testy | Czas testów (s) | Pierwszy kontekst | Obroty | Pomocnicy | Poziom |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | prd | 3709b139-1f7b-404a-9287-68300c434208 | 2026-12-13T10:12:16+00:00 | 80 | claude-sonnet-5-5 | 15 | 12241 | 374143 | 66349 | 66351 | 0.4253 | 79 | 0 | 0 | 0 | 0 | 29302 | 15 | 0 | high |
+| technologia | 85ff1815-fbfa-4da1-97de-1013440b4642 | 2026-12-13T10:15:55+00:00 | 116 | claude-sonnet-5-5 | 29 | 14525 | 1131883 | 85901 | 96057 | 0.6021 | 112 | 3 | 0 | 0 | 0 | 37592 | 22 | 0 | high |
 
 ## Pierwszy kawałek
