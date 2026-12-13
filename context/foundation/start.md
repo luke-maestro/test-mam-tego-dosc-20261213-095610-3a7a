@@ -174,3 +174,19 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 ## Pierwszy kawałek
 
 - zapisy-na-warsztaty
+
+## Lista końcowa
+
+1. Technologia: Next.js z TypeScriptem na Node.js 22, baza SQLite w jednym pliku, Tailwind CSS w kolorach gliny, testy Vitest i Playwright; hosting Fly.io (jedna maszyna z trwałym dyskiem).
+2. Uruchomienie lokalne: `npm run lokalnie`. Polecenie sprawdzające `npm run verify` w kontenerze projektu: kod 0 (log .autopilot-local/start-projektu/20261213-103153-lista-verify.log).
+3. Roadmapa: jedna pozycja, S-01 zapisy-na-warsztaty (cały scenariusz 10 kroków). Polecany pierwszy kawałek: S-01. Przed pierwszą publikacją (nie przed budową) audyt zależności i zabezpieczenie tajnego linku listy (D-001).
+4. Scenariusz pierwszej wersji: uczestniczka widzi 8 wolnych miejsc, zapisuje się, drugi raz tym samym e-mailem nie da się zapisać, dwie osoby klikające naraz o ostatnie miejsce: zapisze się jedna, dziewiąta osoba i osoba ze starą stroną dostają odmowę, właścicielka otwiera listę tajnym linkiem (także na nowym telefonie), zmienia datę, czyści listę po potwierdzeniu i usuwa osobę.
+5. Pytania rozstrzygnięte przez agenta: 18 linii w `## Pytania do człowieka` (skala i typ produktu, brak sprawdzania na żywo, wybór technologii i hostingu, ochrona podglądu i listy, jak uruchomić szkielet, podział roadmapy na jedną pozycję, zakres planu testów).
+6. Czas i koszt kroków: 920 s (około 15 min), 3,82 USD (kroki prd, technologia, infrastruktura, szkielet, roadmapa, plan-testow).
+7. Repo na GitHubie: https://github.com/luke-maestro/test-mam-tego-dosc-20261213-095610-3a7a (publiczne).
+
+Żeby cała roadmapa poszła bez ciebie, przygotuj:
+- konto Fly.io z kartą płatniczą i klucz Fly.io dla Maestro do panelu Fly.io (S-01, pierwsza publikacja); posiedzenie dostępów zbiera je zaraz po liście, nie przy pierwszej publikacji
+- token wdrożenia Fly.io do sekretów GitHub i losowy klucz listy w sekretach hostingu (S-01): tworzy je Maestro i Factory, bez wartości w rozmowie
+
+Gotowa wiadomość po posiedzeniu dostępów: zrób S-01
