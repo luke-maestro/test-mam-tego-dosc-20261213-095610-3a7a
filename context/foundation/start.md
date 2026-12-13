@@ -94,6 +94,9 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 - rodzaj: inne · krok: infrastruktura · pytanie: jak chronić podgląd gałęzi i produkcję, skoro hosting nie ma wbudowanego hasła do aplikacji · rekomendacja: lista właścicielki za losowym tajnym linkiem z sekretu hostingu, podgląd publiczny, ale tylko z danymi testowymi, innym linkiem i bez indeksowania; prawdziwe zapisy nigdy nie trafiają do podglądu · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: infrastruktura · pytanie: co zrobić, gdy hosting nie ma wersji produkcyjnej zbudowanej bez włączenia pod własnym adresem · rekomendacja: sprawdzać wersję na podglądzie gałęzi przed scaleniem, a po scaleniu wdrożyć z punktem zdrowia i wycofaniem; pola wersji bez włączenia w `## Wdrożenie` zostają puste · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: infrastruktura · pytanie: jak zapisać sprawę bezpieczeństwa, której nie da się sprawdzić przed powstaniem kodu (audyt zależności, tajny link) · rekomendacja: wpis D-001 w rejestrze ograniczeń z terminem „przed produkcją”, kategoria A · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: szkielet · pytanie: jak uruchomić szkielet, skoro CLI odrzuciło folder tymczasowy z kropką w nazwie i `next dev` odtwarza AGENTS.md · rekomendacja: folder tymczasowy bez kropki (ta sama komenda), a w `next.config.ts` wyłączone `agentRules` i `experimental.agentUpgrade`, żeby AGENTS.md nie wracał · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: szkielet · pytanie: jak pogodzić wymaganie Vitest co do typów Node.js z `@types/node` ^20 ze startera · rekomendacja: podnieść `@types/node` do ^22 (zgodne z Node.js 22 projektu), bez `--force` · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: szkielet · pytanie: czy szkielet dodaje bibliotekę bazy (better-sqlite3) · rekomendacja: nie, dojdzie z kawałkiem o zapisach; szkielet ma Vitest, Playwright 1.65.0 i polecenia uruchomienia, sprawdzenia i testów · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -140,5 +143,6 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 | prd | 3709b139-1f7b-404a-9287-68300c434208 | 2026-12-13T10:12:16+00:00 | 80 | claude-sonnet-5-5 | 15 | 12241 | 374143 | 66349 | 66351 | 0.4253 | 79 | 0 | 0 | 0 | 0 | 29302 | 15 | 0 | high |
 | technologia | 85ff1815-fbfa-4da1-97de-1013440b4642 | 2026-12-13T10:15:55+00:00 | 116 | claude-sonnet-5-5 | 29 | 14525 | 1131883 | 85901 | 96057 | 0.6021 | 112 | 3 | 0 | 0 | 0 | 37592 | 22 | 0 | high |
 | infrastruktura | 8f409ea0-2f8c-4c8f-bbf6-2dc70366ab8d | 2026-12-13T10:18:05+00:00 | 234 | claude-sonnet-5-5 | 55773 | 48683 | 1834821 | 166067 | 108153 | 0.9127 | 286 | 32 | 0 | 0 | 0 | 30573 | 39 | 2 | high |
+| szkielet | 95cee200-a4e9-4cda-810a-eceb79fd9f67 | 2026-12-13T10:22:15+00:00 | 313 | claude-sonnet-5-5 | 68 | 27656 | 3259910 | 104210 | 114366 | 1.0195 | 200 | 124 | 6 | 4 | 48 | 32154 | 45 | 0 | high |
 
 ## Pierwszy kawałek
