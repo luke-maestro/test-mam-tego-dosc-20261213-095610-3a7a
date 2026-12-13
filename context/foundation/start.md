@@ -190,3 +190,9 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 - token wdrożenia Fly.io do sekretów GitHub i losowy klucz listy w sekretach hostingu (S-01): tworzy je Maestro i Factory, bez wartości w rozmowie
 
 Gotowa wiadomość po posiedzeniu dostępów: zrób S-01
+
+## Pytania do właściciela
+
+- zbędne pytania: 0
+- niepełne pytania: 3
+- decyzje z upoważnienia: 0
