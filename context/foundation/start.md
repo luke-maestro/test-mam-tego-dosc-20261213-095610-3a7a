@@ -135,6 +135,7 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 ## Zatrzymania autopilota
 
 - czas: 2026-12-13 10:13 · krok: prd · powód: krok startu sam zrobił commity, które omijają sprawdzenia commita kroku (pliki z sekretami, sekcje człowieka w context/foundation/start.md, context/foundation/shape-notes.md, pliki kroku infrastruktura): 6bef94f docs(prd): PRD Warsztaty Glina z scenariuszem pierwszej wersji (prd). Pokaż je człowiek… · zrobiono: decyzja człowieka: tak, wyjęcie wpisu 6bef94f z gałęzi z plikami w drzewie („Tak, wyjmij wpis, zostaw pliki i wznów budowę. Treść PRD i obie linie w start.md są dla mnie w porządku, nie trzeba ich zmieniać.”) · skutek: krok idzie od nowa po wyjęciu wpisu
+- czas: 2026-12-13 10:27 · krok: szkielet · powód: odmowa uprawnień: Bash: D=$(mktemp -d /tmp/swiezy-klon-XXXXXX) && echo $D > /tmp/swiezy_dir && git clone -q . $D/repo && git ls-files --cached --others --exclude-standard -z | rsync -a --from0 --files-from=- . $D/repo/ && ls -A $D/repo | tr '\n' ' ' · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
 
 ## Koszty kroków
 
