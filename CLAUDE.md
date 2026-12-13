@@ -25,7 +25,7 @@ Testy przeglądarkowe Playwright (budują aplikację, uruchamiają ją na 127.0.
 
 ## Usługi testów
 
-- brak (baza to plik SQLite, bez osobnej usługi)
+Brak usług testów: baza to plik SQLite, bez osobnej usługi.
 
 ## Verify
 
