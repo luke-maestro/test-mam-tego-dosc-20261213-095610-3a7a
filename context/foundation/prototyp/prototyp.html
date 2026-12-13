@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warsztaty Glina — prototyp</title>
+<style>
+  :root { --tlo:#f6efe6; --karta:#fffaf3; --glina:#b5654a; --glina-ciemna:#8a4632; --brąz:#4a3428; --piasek:#e6d5c0; --zielen:#5d7a55; --blad:#a63d2f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--tlo); color:var(--brąz); line-height:1.5; }
+  .demo { background:var(--brąz); color:#f6efe6; padding:10px 16px; font-size:14px; }
+  .demo b { margin-right:8px; }
+  .demo button { background:transparent; color:#f6efe6; border:1px solid #c9b49c; border-radius:6px; padding:5px 10px; margin:3px 4px 3px 0; font-size:13px; cursor:pointer; }
+  .demo button.aktywny { background:#f6efe6; color:var(--brąz); }
+  main { max-width:520px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:28px; margin:0 0 4px; color:var(--glina-ciemna); }
+  .data { color:#7b6455; margin:0 0 20px; }
+  .karta { background:var(--karta); border:1px solid var(--piasek); border-radius:14px; padding:20px; margin-bottom:16px; }
+  .licznik { font-size:44px; font-weight:700; color:var(--glina); margin:0; line-height:1.1; }
+  .licznik.zero { color:var(--blad); }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  input[type=text], input[type=email], input[type=date] { width:100%; padding:11px 12px; border:1px solid #cdb9a3; border-radius:8px; font-size:16px; background:#fff; color:var(--brąz); }
+  button.glowny { margin-top:16px; width:100%; padding:13px; border:0; border-radius:10px; background:var(--glina); color:#fff; font-size:17px; font-weight:600; cursor:pointer; }
+  button.glowny:disabled { background:#cbb9a8; cursor:not-allowed; }
+  button.maly { border:1px solid #cdb9a3; background:#fff; color:var(--brąz); border-radius:8px; padding:6px 10px; font-size:14px; cursor:pointer; }
+  button.groźny { border-color:var(--blad); color:var(--blad); }
+  .komunikat { margin-top:12px; padding:10px 12px; border-radius:8px; font-size:15px; }
+  .ok { background:#e5efe0; color:#2f4a29; }
+  .blad { background:#f6dcd6; color:#7a2a1f; }
+  ul.lista { list-style:none; padding:0; margin:12px 0 0; }
+  ul.lista li { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid var(--piasek); }
+  ul.lista li small { display:block; color:#7b6455; }
+  .adres { font-family: ui-monospace, monospace; font-size:13px; background:var(--piasek); padding:6px 8px; border-radius:6px; word-break:break-all; }
+  .ukryj { display:none; }
+  .stopka { font-size:13px; color:#7b6455; margin-top:24px; }
+</style>
+</head>
+<body>
+<div class="demo">
+  <b>Prototyp — dane zmyślone, znikają po odświeżeniu.</b>
+  <button id="w-uczestnik" class="aktywny" type="button">Widok uczestnika</button>
+  <button id="w-wlascicielka" type="button">Widok właścicielki (tajny link)</button>
+  <button id="d-siedem" type="button">Wypełnij do 7 zapisanych</button>
+  <button id="d-naraz" type="button">Dwie osoby klikają naraz</button>
+  <button id="d-stara" type="button">Pokaż starą stronę („1 miejsce”)</button>
+  <button id="d-nowy-tel" type="button">Nowy telefon, ten sam link</button>
+</div>
+
+<main id="uczestnik">
+  <h1>Warsztaty Glina</h1>
+  <p class="data" id="data-tekst"></p>
+  <section class="karta" aria-live="polite">
+    <p class="licznik" id="licznik"></p>
+    <p id="licznik-opis" style="margin:4px 0 0"></p>
+  </section>
+  <section class="karta" id="formularz-karta">
+    <form id="formularz" novalidate>
+      <label for="imie">Imię</label>
+      <input type="text" id="imie" autocomplete="given-name">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" autocomplete="email">
+      <button class="glowny" id="zapisz" type="submit">Zapisz mnie</button>
+    </form>
+    <div id="wiadomosc" role="status"></div>
+  </section>
+  <p class="stopka">Widzisz tylko liczbę wolnych miejsc. Imiona i e-maile innych osób są prywatne.</p>
+</main>
+
+<main id="wlascicielka" class="ukryj">
+  <h1>Lista zapisanych</h1>
+  <p class="data">Strona tylko dla Ciebie. Adres <span class="adres">warsztaty-glina.example/lista/tajny-link</span> — zachowaj go w zakładkach, otworzysz go na każdym telefonie.</p>
+  <section class="karta">
+    <p style="margin:0"><b id="zajete"></b> z 8 miejsc zajętych</p>
+    <ul class="lista" id="lista"></ul>
+    <p id="pusta" class="ukryj" style="margin:12px 0 0">Nikt jeszcze się nie zapisał.</p>
+  </section>
+  <section class="karta">
+    <label for="nowa-data">Data warsztatów</label>
+    <input type="date" id="nowa-data" value="2026-12-20">
+    <button class="maly" id="zapisz-date" type="button" style="margin-top:10px">Zmień datę</button>
+    <hr style="border:0;border-top:1px solid var(--piasek);margin:18px 0">
+    <button class="maly groźny" id="czysc" type="button">Wyczyść listę po warsztatach</button>
+    <div id="potwierdz" class="komunikat blad ukryj">
+      Usunę wszystkich zapisanych (<span id="potwierdz-ile"></span>). Tego nie da się cofnąć.
+      <div style="margin-top:8px">
+        <button class="maly groźny" id="czysc-tak" type="button">Tak, wyczyść</button>
+        <button class="maly" id="czysc-nie" type="button">Anuluj</button>
+      </div>
+    </div>
+    <div id="wiadomosc-w" role="status"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var MAX = 8;
+  var zapisy = [];
+  var data = "2026-12-20";
+  var widziMiejsc = null; // null = świeży licznik, liczba = stara strona
+
+  var el = function (id) { return document.getElementById(id); };
+  function norm(e) { return e.trim().toLowerCase(); }
+  function wolne() { return MAX - zapisy.length; }
+  function dataTekst() {
+    var d = new Date(data + "T09:00:00");
+    var dni = ["niedziela","poniedziałek","wtorek","środa","czwartek","piątek","sobota"];
+    var mies = ["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
+    return "Sobota rano, " + dni[d.getDay()] + " " + d.getDate() + " " + mies[d.getMonth()] + ", godz. 9:00";
+  }
+  function miejsc(n) { return n === 1 ? "miejsce" : (n >= 2 && n <= 4 ? "miejsca" : "miejsc"); }
+  function msg(id, tekst, klasa) { el(id).innerHTML = tekst ? '<div class="komunikat ' + klasa + '"></div>' : ""; if (tekst) el(id).firstChild.textContent = tekst; }
+
+  function dodaj(imie, email) {
+    var k = norm(email);
+    if (!imie.trim()) return { ok: false, tekst: "Wpisz imię." };
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(k)) return { ok: false, tekst: "Wpisz poprawny adres e-mail." };
+    if (zapisy.some(function (z) { return z.email === k; })) return { ok: false, tekst: "Ten e-mail jest już zapisany na te warsztaty." };
+    if (zapisy.length >= MAX) return { ok: false, tekst: "Niestety nie ma już wolnych miejsc." };
+    zapisy.push({ imie: imie.trim(), email: k });
+    return { ok: true };
+  }
+
+  function rysuj() {
+    el("data-tekst").textContent = dataTekst();
+    var w = widziMiejsc === null ? wolne() : widziMiejsc;
+    var l = el("licznik");
+    l.textContent = w;
+    l.className = "licznik" + (w === 0 ? " zero" : "");
+    el("licznik-opis").textContent = w === 0 ? "Wszystkie miejsca są zajęte." : (w === 1 ? "wolne miejsce" : "wolne " + miejsc(w));
+    var pelno = widziMiejsc === null && wolne() === 0;
+    el("zapisz").disabled = pelno;
+    el("formularz-karta").className = "karta";
+    if (pelno) { msg("wiadomosc", "Zapisy są zamknięte: wszystkie miejsca zajęte.", "blad"); }
+    el("zajete").textContent = zapisy.length;
+    var ul = el("lista"); ul.innerHTML = "";
+    zapisy.forEach(function (z, i) {
+      var li = document.createElement("li");
+      var t = document.createElement("div");
+      t.textContent = z.imie;
+      var s = document.createElement("small"); s.textContent = z.email; t.appendChild(s);
+      var b = document.createElement("button"); b.className = "maly"; b.type = "button"; b.textContent = "Usuń";
+      b.addEventListener("click", function () { zapisy.splice(i, 1); msg("wiadomosc-w", "Osoba usunięta. Wolne miejsca: " + wolne() + ".", "ok"); widziMiejsc = null; rysuj(); });
+      li.appendChild(t); li.appendChild(b); ul.appendChild(li);
+    });
+    el("pusta").className = zapisy.length ? "ukryj" : "";
+  }
+
+  el("formularz").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var r = dodaj(el("imie").value, el("email").value);
+    widziMiejsc = null;
+    if (r.ok) {
+      msg("wiadomosc", "Dziękujemy, jesteś zapisana/zapisany! Zostało " + wolne() + " " + (wolne() === 1 ? "miejsce" : miejsc(wolne())) + ".", "ok");
+      el("imie").value = ""; el("email").value = "";
+    } else { msg("wiadomosc", r.tekst, "blad"); }
+    rysuj();
+    if (!r.ok && wolne() === 0) { msg("wiadomosc", r.tekst, "blad"); }
+  });
+
+  function widok(nazwa) {
+    el("uczestnik").className = nazwa === "u" ? "" : "ukryj";
+    el("wlascicielka").className = nazwa === "w" ? "" : "ukryj";
+    el("w-uczestnik").className = nazwa === "u" ? "aktywny" : "";
+    el("w-wlascicielka").className = nazwa === "w" ? "aktywny" : "";
+  }
+  el("w-uczestnik").addEventListener("click", function () { widok("u"); });
+  el("w-wlascicielka").addEventListener("click", function () { widok("w"); });
+
+  var imiona = ["Ania","Bartek","Celina","Darek","Ewa","Franek","Gosia","Hela"];
+  el("d-siedem").addEventListener("click", function () {
+    zapisy = []; widziMiejsc = null;
+    for (var i = 0; i < 7; i++) zapisy.push({ imie: imiona[i], email: imiona[i].toLowerCase() + "@example.com" });
+    msg("wiadomosc", "", ""); rysuj(); widok("u");
+  });
+  el("d-naraz").addEventListener("click", function () {
+    while (zapisy.length < 7) zapisy.push({ imie: imiona[zapisy.length], email: imiona[zapisy.length].toLowerCase() + "@example.com" });
+    var a = dodaj("Iga", "iga@example.com"), b = dodaj("Jan", "jan@example.com");
+    widziMiejsc = null; rysuj(); widok("u");
+    msg("wiadomosc", "Dwie osoby kliknęły naraz: Iga — " + (a.ok ? "zapisana" : a.tekst) + "; Jan — " + (b.ok ? "zapisany" : b.tekst), a.ok !== b.ok ? "ok" : "blad");
+  });
+  el("d-stara").addEventListener("click", function () {
+    while (zapisy.length < 7) zapisy.push({ imie: imiona[zapisy.length], email: imiona[zapisy.length].toLowerCase() + "@example.com" });
+    widziMiejsc = 1; rysuj(); widok("u");
+    msg("wiadomosc", "Ta strona była otwarta wcześniej i pokazuje 1 miejsce. Wpisz dane i kliknij „Zapisz mnie”: serwer sprawdzi aktualny stan.", "ok");
+    dodaj("Iga", "iga@example.com");
+  });
+  el("d-nowy-tel").addEventListener("click", function () { widziMiejsc = null; rysuj(); widok("w"); msg("wiadomosc-w", "Nowy telefon, ten sam link: wszystkie zapisy są na liście (" + zapisy.length + ").", "ok"); });
+
+  el("zapisz-date").addEventListener("click", function () {
+    if (el("nowa-data").value) { data = el("nowa-data").value; msg("wiadomosc-w", "Data zmieniona. Strona uczestników pokazuje: " + dataTekst() + ".", "ok"); rysuj(); }
+  });
+  el("czysc").addEventListener("click", function () { el("potwierdz-ile").textContent = zapisy.length + " " + (zapisy.length === 1 ? "osoba" : "osób"); el("potwierdz").className = "komunikat blad"; });
+  el("czysc-nie").addEventListener("click", function () { el("potwierdz").className = "komunikat blad ukryj"; });
+  el("czysc-tak").addEventListener("click", function () { zapisy = []; widziMiejsc = null; el("potwierdz").className = "komunikat blad ukryj"; msg("wiadomosc-w", "Lista wyczyszczona. Wolne miejsca: 8.", "ok"); msg("wiadomosc", "", ""); rysuj(); });
+
+  rysuj();
+})();
+</script>
+</body>
+</html>
