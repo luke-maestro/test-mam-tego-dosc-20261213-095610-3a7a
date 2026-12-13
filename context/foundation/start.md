@@ -100,6 +100,8 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 - rodzaj: zakres · krok: roadmapa · pytanie: na ile pozycji podzielić pierwszą wersję, skoro opis „Co zbuduję” nie ma części „Pierwsza wersja i następne kawałki” · rekomendacja: jedna pozycja S-01 (zapisy-na-warsztaty) z całym scenariuszem 10 kroków i bez fundamentów, bo szkielet już jest, baza dochodzi z pierwszym kawałkiem, który jej używa, a między krokami nie ma żadnego wyzwalacza granicy kawałków · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: roadmapa · pytanie: co zrobić ze sprawą D-001 (audyt zależności i zabezpieczenie tajnego linku listy przed produkcją) · rekomendacja: wpisać ją w Prerequisites pozycji S-01 jako stan „przed pierwszą publikacją”, nie przed budową, a wpis D-001 w rejestrze ograniczeń zostawić bez zmian dla kroku przygotowania wdrożenia · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: inne · krok: roadmapa · pytanie: jak odesłać do stanów prototypu, skoro prototyp.html nie czyta parametru `?state=` i przełącza stany przyciskami demonstracyjnymi · rekomendacja: odesłać w pozycji S-01 do `prototyp.html?state=<stan>` z nazwami stanów odpowiadającymi przyciskom demonstracyjnym (uczestnik, wlascicielka, siedem, naraz, stara, nowy-tel); prototypu nie zmieniać, bo właściciel zaakceptował jego sumę kontrolną · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan-testow · pytanie: które ryzyka i na jakich warstwach ujmuje plan testów, skoro jest jedna pozycja roadmapy S-01 z 10 krokami (skan gorących katalogów i wywiad nie mają czego badać, bo kodu zapisów jeszcze nie ma) · rekomendacja: siedem ryzyk z PRD i scenariusza (limit ośmiu przy równoległych zapisach, unikalny e-mail i walidacja po stronie serwera, prywatność listy i tajnego linku, ochrona operacji właścicielki, trwałość zapisów, pomyłki przy czyszczeniu i usuwaniu, nieaktualny licznik i zgodność ekranów z prototypem), reguły na Vitest z prawdziwym plikiem bazy, scenariusz w Playwright w dwóch rozdzielczościach · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan-testow · pytanie: czy plan testów obejmuje zapełnienie miejsc przez bota z fałszywymi adresami, skoro PRD nie potwierdza e-maili ani nie ma limitu prędkości · rekomendacja: nie; zapisane w planie jako „Not tested on purpose”, bo PRD to świadomie wyłącza (e-maile z potwierdzeniem poza pierwszą wersją, właścicielka usuwa osobę ręcznie) · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -115,6 +117,22 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 - usługi działające w tle: żadne (baza to plik SQLite, bez konta i bez serwera bazy) · sprawdzone: wynika z `context/foundation/tech-stack.md` · wynik: spełnione
 - pamięć: co najmniej 2 GB wolnej na budowę i przeglądarkę testów · sprawdzone: `free -m` (7935 MB razem, 4411 MB dostępne) · wynik: spełnione
 - dysk: co najmniej 1 GB wolnego na zależności projektu · sprawdzone: `df -h .` (1,9 GB wolne) · wynik: spełnione
+
+## Programy kroków
+
+- git, `git --version`, działa
+- python3, `python3 --version`, działa
+- gitleaks, `gitleaks version`, działa
+- npm, `npm --version`, działa
+- node, `node --version`, działa
+- polecenie sprawdzające projektu, `npm run verify`, działa
+- skrypt zależności, `node scripts/zaleznosci.mjs`, działa
+- eslint, `npx eslint --version`, działa
+- next, `npx next --version`, działa
+- tsc, `npx tsc --version`, działa
+- vitest (program testów bez przeglądarki), `npx vitest --version`, działa
+- playwright (program testów przeglądarkowych), `npx playwright --version`, działa
+- chromium (przeglądarka testów Playwright), `chromium.launch()` z pakietu `@playwright/test`, działa
 
 ## Sprawdzalność scenariusza
 
@@ -150,6 +168,7 @@ Odpowiedź człowieka: „Strona ma zostać po warsztatach, bo będę jej używa
 | infrastruktura | 8f409ea0-2f8c-4c8f-bbf6-2dc70366ab8d | 2026-12-13T10:18:05+00:00 | 234 | claude-sonnet-5-5 | 55773 | 48683 | 1834821 | 166067 | 108153 | 0.9127 | 286 | 32 | 0 | 0 | 0 | 30573 | 39 | 2 | high |
 | szkielet | 95cee200-a4e9-4cda-810a-eceb79fd9f67 | 2026-12-13T10:22:15+00:00 | 313 | claude-sonnet-5-5 | 68 | 27656 | 3259910 | 104210 | 114366 | 1.0195 | 200 | 124 | 6 | 4 | 48 | 32154 | 45 | 0 | high |
 | roadmapa | 82730043-f125-4356-8047-8e84ab8a30ea | 2026-12-13T10:28:22+00:00 | 53 | claude-sonnet-5-5 | 15 | 7426 | 473288 | 67660 | 77816 | 0.3923 | 52 | 1 | 0 | 0 | 0 | 34184 | 15 | 0 | high |
+| plan-testow | 21021a25-d517-4760-9927-1f0688df34ce | 2026-12-13T10:29:33+00:00 | 124 | claude-sonnet-5-5 | 18 | 15136 | 555869 | 65286 | 75442 | 0.4681 | 110 | 21 | 3 | 3 | 11 | 29638 | 29 | 0 | high |
 
 ## Pierwszy kawałek
 
